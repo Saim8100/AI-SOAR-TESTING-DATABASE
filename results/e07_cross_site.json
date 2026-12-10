@@ -1,0 +1,102 @@
+{
+  "escalation": {
+    "A1_crash_between_commit_and_ack": {
+      "requests": 50,
+      "first_pass": {
+        "delivered": 40,
+        "failed": 0,
+        "simulated_crashes": 10
+      },
+      "redelivery_pass": {
+        "delivered": 10,
+        "failed": 0,
+        "simulated_crashes": 0
+      },
+      "acked": 50,
+      "inbox_rows_at_receiver": 50
+    },
+    "A2_receiver_partitioned": {
+      "requests": 20,
+      "while_down": {
+        "delivered": 0,
+        "failed": 20,
+        "simulated_crashes": 0
+      },
+      "pending_while_down": 20,
+      "max_attempts": 1,
+      "after_heal": {
+        "delivered": 20,
+        "failed": 0,
+        "simulated_crashes": 0
+      },
+      "drain_seconds_after_heal": 3.63,
+      "inbox_rows_at_receiver": 20
+    }
+  },
+  "two_phase_commit": {
+    "pair": {
+      "lahore_incident": 1000000182,
+      "dubai_incident": 3000000014,
+      "shared_ioc": "03f932419bc213255bc901128911b931197354311b121231e3e66008fea7b801"
+    },
+    "S1_normal": {
+      "gid": "soar2pc:663250eb3bf8",
+      "prepared": true,
+      "action_rows_after": {
+        "LHR": 1,
+        "DXB": 1
+      }
+    },
+    "S2_crash_before_decision": {
+      "gid": "soar2pc:5d3ad2af2c7a",
+      "prepared": true,
+      "in_doubt_blocks_other_writers": true,
+      "prepared_xacts_before_recovery": 1,
+      "recovery": {
+        "resolved": [
+          {
+            "site": "LHR",
+            "gid": "soar2pc:5d3ad2af2c7a:LHR",
+            "applied": "abort"
+          },
+          {
+            "site": "DXB",
+            "gid": "soar2pc:5d3ad2af2c7a:DXB",
+            "applied": "abort"
+          }
+        ]
+      },
+      "action_rows_after": {
+        "LHR": 0,
+        "DXB": 0
+      }
+    },
+    "S3_crash_after_partial_commit": {
+      "gid": "soar2pc:fc8a817321de",
+      "prepared": true,
+      "prepared_xacts_after_dubai_restart": 1,
+      "recovery": {
+        "resolved": [
+          {
+            "site": "DXB",
+            "gid": "soar2pc:fc8a817321de:DXB",
+            "applied": "commit"
+          }
+        ]
+      },
+      "action_rows_after": {
+        "LHR": 1,
+        "DXB": 1
+      }
+    },
+    "S4_participant_unreachable": {
+      "dubai_reachable": false,
+      "lahore_action": {
+        "action_id": 1000028895,
+        "status": "pending_coordination"
+      },
+      "lahore_action_after_heal": "simulated",
+      "dubai_rows_after_heal": 1
+    }
+  }
+}

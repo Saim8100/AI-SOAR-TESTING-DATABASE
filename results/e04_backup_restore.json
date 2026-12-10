@@ -1,0 +1,35 @@
+{
+  "logical": {
+    "database_bytes": 271446499,
+    "dump_bytes": 31711353,
+    "compression_ratio": 8.6,
+    "pg_dump_seconds": 13.53,
+    "pg_restore_seconds_j4": 20.29,
+    "row_counts_source": {
+      "alert": 188175,
+      "incident": 19807,
+      "response_action": 12988,
+      "audit_log": 74952,
+      "evidence": 3051,
+      "threat_indicator": 60000
+    },
+    "row_counts_restored": {
+      "alert": 188175,
+      "incident": 19807,
+      "response_action": 12988,
+      "audit_log": 74952,
+      "evidence": 3051,
+      "threat_indicator": 60000
+    },
+    "counts_match": true,
+    "audit_chain_intact_after_restore": true,
+    "tampered_audit_id": 1000005001,
+    "tamper_detected_at": 1000005001,
+    "delete_on_audit_log": "audit_log is append-only (DELETE blocked)"
+  },
+  "physical": {
+    "cluster_bytes": "180361144",
+    "basebackup_bytes": 38587563,
+    "pg_basebackup_seconds": 16.77
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "per_site": {
+    "LHR": {
+      "claims": 2027,
+      "ms_per_claim": 1.585,
+      "states": {
+        "grounded": 1391,
+        "contradicted": 310,
+        "unverifiable": 326
+      }
+    },
+    "KHI": {
+      "claims": 1277,
+      "ms_per_claim": 1.301,
+      "states": {
+        "unverifiable": 189,
+        "grounded": 910,
+        "contradicted": 178
+      }
+    },
+    "DXB": {
+      "claims": 696,
+      "ms_per_claim": 2.132,
+      "states": {
+        "contradicted": 87,
+        "grounded": 509,
+        "unverifiable": 100
+      }
+    }
+  },
+  "total_claims": 4000,
+  "verifier_accuracy": 1.0,
+  "confusion_expected_vs_verified": {
+    "contradicted -> contradicted": 575,
+    "grounded -> grounded": 2810,
+    "unverifiable -> unverifiable": 615
+  },
+  "tamper_test": {
+    "validation_id": 1000000004,
+    "evidence_id": 1000000004,
+    "after_tamper": "contradicted",
+    "after_restore": "grounded"
+  }
+}

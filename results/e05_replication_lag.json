@@ -1,0 +1,59 @@
+{
+  "trickle_20_per_s": {
+    "KHI": {
+      "received": 200,
+      "p50_ms": 2.8,
+      "p95_ms": 4.7,
+      "p99_ms": 6.1,
+      "max_ms": 28.3
+    },
+    "DXB": {
+      "received": 200,
+      "p50_ms": 2.8,
+      "p95_ms": 4.5,
+      "p99_ms": 6.0,
+      "max_ms": 51.8
+    }
+  },
+  "burst_single_txn": {
+    "iocs": 20000,
+    "publisher_commit_ms": 4.5,
+    "all_rows_visible_after_ms": {
+      "KHI": 1830.2,
+      "DXB": 2009.8
+    },
+    "peak_bytes_behind": 3965072,
+    "peak_reported_replay_lag_ms": 6.3
+  },
+  "sanitization": {
+    "KHI": {
+      "restricted_ioc_leaked": false,
+      "replicated_columns": [
+        "ioc_id",
+        "ioc_type",
+        "value",
+        "confidence",
+        "first_seen",
+        "published_at"
+      ],
+      "threat_indicator_rows_on_node": 0,
+      "shared_iocs_on_node": 45107
+    },
+    "DXB": {
+      "restricted_ioc_leaked": false,
+      "replicated_columns": [
+        "ioc_id",
+        "ioc_type",
+        "value",
+        "confidence",
+        "first_seen",
+        "published_at"
+      ],
+      "threat_indicator_rows_on_node": 0,
+      "shared_iocs_on_node": 45107
+    },
+    "LHR_threat_indicator_total": 60000,
+    "LHR_shared_total": 45107
+  },
+  "cleanup_replicated_to_KHI": true
+}

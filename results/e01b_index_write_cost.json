@@ -1,0 +1,26 @@
+{
+  "a_no_index": {
+    "median_seconds": 1.178,
+    "rows_per_s": 50940,
+    "index_bytes": 0,
+    "slowdown_vs_no_index_x": 1.0
+  },
+  "b_btree": {
+    "median_seconds": 2.116,
+    "rows_per_s": 28353,
+    "index_bytes": 3407872,
+    "slowdown_vs_no_index_x": 1.8
+  },
+  "c_btree_brin": {
+    "median_seconds": 2.097,
+    "rows_per_s": 28615,
+    "index_bytes": 3457024,
+    "slowdown_vs_no_index_x": 1.78
+  },
+  "d_btree_brin_gin": {
+    "median_seconds": 5.218,
+    "rows_per_s": 11498,
+    "index_bytes": 14139392,
+    "slowdown_vs_no_index_x": 4.43
+  }
+}

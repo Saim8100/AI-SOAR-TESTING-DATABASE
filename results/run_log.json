@@ -1,0 +1,68 @@
+[
+  {
+    "step": "build",
+    "seconds": 336.3,
+    "ok": true
+  },
+  {
+    "step": "experiments.e01_query_optimization",
+    "seconds": 98.8,
+    "ok": true
+  },
+  {
+    "step": "experiments.e01b_index_write_cost",
+    "seconds": 43.2,
+    "ok": true
+  },
+  {
+    "step": "experiments.e02_concurrency",
+    "seconds": 25.3,
+    "ok": true
+  },
+  {
+    "step": "experiments.e03_peak_load",
+    "seconds": 275.2,
+    "ok": true
+  },
+  {
+    "step": "experiments.e04_backup_restore",
+    "seconds": 59.3,
+    "ok": true
+  },
+  {
+    "step": "experiments.e05_replication_lag",
+    "seconds": 23.5,
+    "ok": true
+  },
+  {
+    "step": "experiments.e06_distributed_joins",
+    "seconds": 23.2,
+    "ok": true
+  },
+  {
+    "step": "experiments.e07_cross_site",
+    "seconds": 75.2,
+    "ok": true
+  },
+  {
+    "step": "experiments.e08_neo4j_outbox",
+    "seconds": 116.8,
+    "ok": true
+  },
+  {
+    "step": "experiments.e09_what_if",
+    "seconds": 33957.7,
+    "ok": false,
+    "error": "Traceback (most recent call last):\n  File \"C:\\Users\\New\\Downloads\\ai_soar\\adb_assignment4\\src\\run_all.py\", line 46, in main\n    importlib.import_module(name).main()\n  File \"C:\\Users\\New\\Downloads\\ai_soar\\adb_assignment4\\experiments\\e09_what_if.py\", line 208, in main\n    \"W4_retention_archive_restore\": w4_retention()}\n                                    ^^^^^^^^^^^^^^\n  File \"C:\\Users\\New\\Downloads\\ai_soar\\adb_assignment4\\experiments\\e09_what_if.py\", line 167, in w4_retention\n    with connect(LHR) as c:\n         ^^^^^^^^^^^^\n  File \"C:\\Users\\New\\Downloads\\ai_soar\\adb_assignment4\\src\\common.py\", line 91, in connect\n    conn = psycopg.connect(conninfo(s, dbname), autocommit=autocommit,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\New\\Downloads\\ai_soar\\adb_assignment4\\.venv\\Lib\\site-packages\\psycopg\\connection.py\", line 119, in connect\n    raise last_ex.with_traceback(None)\npsycopg.errors.ConnectionTimeout: connection timeout expired\n"
+  },
+  {
+    "step": "experiments.e10_ai_verification",
+    "seconds": 65.5,
+    "ok": true
+  },
+  {
+    "step": "experiments.e11_reports",
+    "seconds": 29.3,
+    "ok": true
+  }
+]

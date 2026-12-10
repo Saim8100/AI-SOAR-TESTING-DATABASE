@@ -1,0 +1,179 @@
+{
+  "relay": {
+    "events_per_site": {
+      "LHR": 5050,
+      "KHI": 3170,
+      "DXB": 1780
+    },
+    "total": 10000,
+    "seconds": 23.62,
+    "events_per_s": 423.4
+  },
+  "graph_after_relay": {
+    "nodes": {
+      "Event": 10000,
+      "Site": 3,
+      "Tenant": 40,
+      "Asset": 3527,
+      "Incident": 10000,
+      "IOC": 8564
+    },
+    "relationships": {
+      "OWNED_BY": 3527,
+      "AT_SITE": 10000,
+      "ON_ASSET": 10000,
+      "INDICATES": 19844
+    }
+  },
+  "idempotent_replay": {
+    "replayed_events": 1000,
+    "graph_unchanged": true
+  },
+  "crud": {
+    "create": -1,
+    "read": "crud_demo",
+    "update": "high",
+    "delete": 1
+  },
+  "traversals": {
+    "T1 tuned: IOCs linking incidents at 2+ sites": {
+      "ms": 318.9,
+      "rows": [
+        {
+          "ioc": "03f932419bc213255bc901128911b931197354311b121231e3e66008fea7b801",
+          "incidents": 944,
+          "site_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ioc": "d0825ebe92373da0ce930628fbdb8a72171d21074e62ebd6450d4194f8d0c738",
+          "incidents": 516,
+          "site_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ioc": "ae9e54dbc7a4f81480114698ac02e4375ec5d215d147794422a15e90f1a2c2ef",
+          "incidents": 379,
+          "site_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ioc": "00d8e2fb610e9acaa474c3611ede414c90edb5340cb0b32366df78e98d182eca",
+          "incidents": 295,
+          "site_ids": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "ioc": "124.111.34.206",
+          "incidents": 226,
+          "site_ids": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    "T1 naive: IOCs linking incidents at 2+ sites": {
+      "ms": 9257.5,
+      "rows": [
+        {
+          "ioc": "03f932419bc213255bc901128911b931197354311b121231e3e66008fea7b801",
+          "incidents": 1240,
+          "sites": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "ioc": "d0825ebe92373da0ce930628fbdb8a72171d21074e62ebd6450d4194f8d0c738",
+          "incidents": 683,
+          "sites": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "ioc": "ae9e54dbc7a4f81480114698ac02e4375ec5d215d147794422a15e90f1a2c2ef",
+          "incidents": 510,
+          "sites": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "ioc": "00d8e2fb610e9acaa474c3611ede414c90edb5340cb0b32366df78e98d182eca",
+          "incidents": 388,
+          "sites": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "ioc": "124.111.34.206",
+          "incidents": 301,
+          "sites": [
+            1,
+            2,
+            3,
+            2
+          ]
+        }
+      ]
+    },
+    "T2 tuned: blast radius within 4 hops of the most common IOC": {
+      "ms": 154.9,
+      "rows": [
+        {
+          "direct_assets": 577,
+          "second_ring_assets": 3118
+        }
+      ]
+    },
+    "T2 naive: blast radius within 4 hops of the most common IOC": {
+      "ms": 24596.0,
+      "rows": [
+        {
+          "direct_assets": 577,
+          "second_ring_assets": 3118
+        }
+      ]
+    },
+    "T3 shortest IOC path from a critical asset to a Dubai asset": {
+      "ms": 151.0,
+      "rows": [
+        {
+          "hops": 4,
+          "path": [
+            "1000001068",
+            "1000007801",
+            "03f932419bc213255bc901128911b931197354311b121231e3e66008fea7b801",
+            "3000002744",
+            "3000000018"
+          ]
+        }
+      ]
+    }
+  },
+  "sql_equivalent_T1_ms": 869.3
+}

@@ -1,0 +1,69 @@
+{
+  "claim_race": [
+    {
+      "mode": "naive",
+      "incidents": 150,
+      "analysts": 16,
+      "successful_claims_reported": 154,
+      "incidents_with_multiple_winners": 4,
+      "max_winners_on_one_incident": 2,
+      "incidents_owned_at_end": 150,
+      "seconds": 1.53
+    },
+    {
+      "mode": "safe",
+      "incidents": 150,
+      "analysts": 16,
+      "successful_claims_reported": 150,
+      "incidents_with_multiple_winners": 0,
+      "max_winners_on_one_incident": 1,
+      "incidents_owned_at_end": 150,
+      "seconds": 1.81
+    }
+  ],
+  "containment_race": [
+    {
+      "mode": "naive",
+      "hosts": 40,
+      "workers": 20,
+      "actions_created": 43,
+      "rows_stored": 43,
+      "hosts_with_duplicate_actions": 2,
+      "idempotent_retry": null
+    },
+    {
+      "mode": "safe",
+      "hosts": 40,
+      "workers": 20,
+      "actions_created": 40,
+      "rows_stored": 40,
+      "hosts_with_duplicate_actions": 0,
+      "idempotent_retry": {
+        "action_id": 1000012555,
+        "created": false
+      }
+    }
+  ],
+  "deadlock": [
+    {
+      "ordered_locking": false,
+      "transaction_pairs": 60,
+      "commits": 60,
+      "deadlocks_detected": 60,
+      "seconds": 16.14
+    },
+    {
+      "ordered_locking": true,
+      "transaction_pairs": 60,
+      "commits": 120,
+      "deadlocks_detected": 0,
+      "seconds": 0.53
+    }
+  ],
+  "optimistic_version_check": {
+    "first_writer_rows": 1,
+    "stale_writer_rows": 0,
+    "final_severity": "critical",
+    "final_version": 3
+  }
+}

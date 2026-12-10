@@ -1,0 +1,118 @@
+{
+  "generator_stats": {
+    "duplicates": 8892,
+    "late": 7366,
+    "swapped_neighbours": 5999,
+    "unique_alerts": 300000,
+    "delivered_rows": 308892,
+    "top_1pct_hosts_alert_share": 0.3984,
+    "designated_hot_hosts_alert_share": 0.3984,
+    "irregular_delivery_share": 0.0742
+  },
+  "ingestion_dedup": {
+    "LHR": {
+      "delivered": 149328,
+      "duplicates_removed": 4204,
+      "late_over_1h": 3631,
+      "out_of_order": 13260
+    },
+    "KHI": {
+      "delivered": 98469,
+      "duplicates_removed": 2905,
+      "late_over_1h": 2448,
+      "out_of_order": 8162
+    },
+    "DXB": {
+      "delivered": 61095,
+      "duplicates_removed": 1783,
+      "late_over_1h": 1506,
+      "out_of_order": 4663
+    }
+  },
+  "load_timings": {
+    "LHR": {
+      "seconds": 71.6
+    },
+    "KHI": {
+      "seconds": 44.5
+    },
+    "DXB": {
+      "seconds": 23.6
+    }
+  },
+  "counts": {
+    "per_node": {
+      "LHR": {
+        "site": 3,
+        "tenant": 40,
+        "analyst": 60,
+        "asset": 2478,
+        "ai_validation": 2027,
+        "evidence": 3051,
+        "evidence_payload": 3051,
+        "outbox_event": 5050,
+        "response_action": 12554,
+        "incident_ioc": 29563,
+        "incident": 19099,
+        "ioc_shared": 45107,
+        "threat_indicator": 60000,
+        "audit_log": 73960,
+        "alert_dedup": 145124,
+        "alert": 145124
+      },
+      "KHI": {
+        "threat_indicator": 0,
+        "site": 3,
+        "tenant": 40,
+        "analyst": 60,
+        "asset": 1683,
+        "ai_validation": 1277,
+        "evidence": 1890,
+        "evidence_payload": 1890,
+        "outbox_event": 3170,
+        "response_action": 7953,
+        "incident_ioc": 19160,
+        "incident": 12894,
+        "ioc_shared": 45107,
+        "audit_log": 47989,
+        "alert_dedup": 95564,
+        "alert": 95564
+      },
+      "DXB": {
+        "threat_indicator": 0,
+        "site": 3,
+        "tenant": 40,
+        "analyst": 60,
+        "asset": 839,
+        "ai_validation": 696,
+        "evidence": 1059,
+        "evidence_payload": 1059,
+        "outbox_event": 1780,
+        "response_action": 4493,
+        "incident_ioc": 10932,
+        "incident": 8007,
+        "ioc_shared": 45107,
+        "audit_log": 28051,
+        "alert_dedup": 59312,
+        "alert": 59312
+      }
+    },
+    "core_owned_rows": {
+      "asset": 5000,
+      "alert": 300000,
+      "incident": 40000,
+      "response_action": 25000,
+      "evidence": 6000,
+      "ai_validation": 4000,
+      "audit_log": 150000,
+      "outbox_event": 10000,
+      "site": 3,
+      "tenant": 40,
+      "analyst": 60,
+      "threat_indicator": 60000,
+      "TOTAL_CORE_ROWS": 600103
+    },
+    "all_rows_incl_replicas_junctions": 1101285
+  },
+  "total_build_seconds": 335.6
+}

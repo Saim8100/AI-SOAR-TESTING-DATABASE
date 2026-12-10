@@ -1,0 +1,40 @@
+{
+  "files": [
+    "dim_site.csv",
+    "dim_tenant.csv",
+    "fact_incident.csv",
+    "regional_kpi_monthly.csv"
+  ],
+  "fact_rows": 40708,
+  "overall_by_site": [
+    {
+      "site_id": "Lahore",
+      "incidents": 19807,
+      "mtta_median_min": 11.534,
+      "mttc_median_min": 54.132,
+      "sla_attainment": 0.884,
+      "false_positive_rate": 0.26
+    },
+    {
+      "site_id": "Karachi",
+      "incidents": 12894,
+      "mtta_median_min": 17.962,
+      "mttc_median_min": 60.054,
+      "sla_attainment": 0.681,
+      "false_positive_rate": 0.301
+    },
+    {
+      "site_id": "Dubai",
+      "incidents": 8007,
+      "mtta_median_min": 25.426,
+      "mttc_median_min": 67.068,
+      "sla_attainment": 0.653,
+      "false_positive_rate": 0.369
+    }
+  ],
+  "charts": [
+    "e01_indexes.png",
+    "e03_peak_latency.png",
+    "regional_kpis.png"
+  ]
+}

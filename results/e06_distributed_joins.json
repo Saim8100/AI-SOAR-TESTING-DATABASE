@@ -1,0 +1,221 @@
+{
+  "kpi_naive": {
+    "median_ms": 401.5,
+    "rows_shipped_per_foreign_scan": {
+      "v_incident_summary": 20901
+    },
+    "remote_sql": [
+      "SELECT site_id, verdict, created_at, acknowledged_at FROM soc.v_incident_summary",
+      "SELECT site_id, verdict, created_at, acknowledged_at FROM soc.v_incident_summary"
+    ],
+    "result_preview": [
+      [
+        1,
+        19807,
+        "0.2445",
+        "15.04"
+      ],
+      [
+        2,
+        12894,
+        "0.2944",
+        "23.36"
+      ],
+      [
+        3,
+        8007,
+        "0.3599",
+        "32.82"
+      ]
+    ],
+    "result_rows": 3
+  },
+  "kpi_pushdown": {
+    "median_ms": 373.1,
+    "rows_shipped_per_foreign_scan": {
+      "v_incident_summary": 20901
+    },
+    "remote_sql": [
+      "SELECT site_id, verdict, created_at, acknowledged_at FROM soc.v_incident_summary",
+      "SELECT site_id, verdict, created_at, acknowledged_at FROM soc.v_incident_summary"
+    ],
+    "result_preview": [
+      [
+        1,
+        19807,
+        "0.2445",
+        "15.04"
+      ],
+      [
+        2,
+        12894,
+        "0.2944",
+        "23.36"
+      ],
+      [
+        3,
+        8007,
+        "0.3599",
+        "32.82"
+      ]
+    ],
+    "result_rows": 3
+  },
+  "kpi_remote_view": {
+    "median_ms": 85.5,
+    "rows_shipped_per_foreign_scan": {
+      "v_site_kpi": 2
+    },
+    "remote_sql": [
+      "SELECT site_id, n, fp, ack_sum, ack_n FROM soc.v_site_kpi ORDER BY site_id ASC NULLS LAST",
+      "SELECT site_id, n, fp, ack_sum, ack_n FROM soc.v_site_kpi ORDER BY site_id ASC NULLS LAST"
+    ],
+    "result_preview": [
+      [
+        1,
+        19807,
+        "0.2445",
+        "15.04"
+      ],
+      [
+        2,
+        12894,
+        "0.2944",
+        "23.36"
+      ],
+      [
+        3,
+        8007,
+        "0.3599",
+        "32.82"
+      ]
+    ],
+    "result_rows": 3
+  },
+  "campaign_naive": {
+    "median_ms": 504.2,
+    "rows_shipped_per_foreign_scan": {
+      "v_incident_summary": 20901,
+      "v_incident_ioc": 30092
+    },
+    "remote_sql": [
+      "SELECT incident_id, site_id FROM soc.v_incident_summary ORDER BY incident_id ASC NULLS LAST",
+      "SELECT incident_id, site_id FROM soc.v_incident_summary ORDER BY incident_id ASC NULLS LAST",
+      "SELECT incident_id, value FROM soc.v_incident_ioc ORDER BY incident_id ASC NULLS LAST",
+      "SELECT incident_id, value FROM soc.v_incident_ioc ORDER BY incident_id ASC NULLS LAST"
+    ],
+    "result_preview": [
+      [
+        "03f932419bc213255bc901128911b931197354311b121231e3e66008fea7b801",
+        3,
+        2883
+      ],
+      [
+        "d0825ebe92373da0ce930628fbdb8a72171d21074e62ebd6450d4194f8d0c738",
+        3,
+        1609
+      ],
+      [
+        "ae9e54dbc7a4f81480114698ac02e4375ec5d215d147794422a15e90f1a2c2ef",
+        3,
+        1108
+      ],
+      [
+        "00d8e2fb610e9acaa474c3611ede414c90edb5340cb0b32366df78e98d182eca",
+        3,
+        857
+      ],
+      [
+        "124.111.34.206",
+        3,
+        666
+      ]
+    ],
+    "result_rows": 20
+  },
+  "campaign_semijoin": {
+    "median_ms": 367.2,
+    "rows_shipped_per_foreign_scan": {
+      "v_incident_ioc": 60184
+    },
+    "remote_sql": [
+      "SELECT ioc_id FROM soc.v_incident_ioc ORDER BY ioc_id ASC NULLS LAST",
+      "SELECT ioc_id FROM soc.v_incident_ioc",
+      "SELECT ioc_id FROM soc.v_incident_ioc ORDER BY ioc_id ASC NULLS LAST",
+      "SELECT ioc_id FROM soc.v_incident_ioc"
+    ],
+    "result_preview": [
+      [
+        "03f932419bc213255bc901128911b931197354311b121231e3e66008fea7b801",
+        3,
+        2883
+      ],
+      [
+        "d0825ebe92373da0ce930628fbdb8a72171d21074e62ebd6450d4194f8d0c738",
+        3,
+        1609
+      ],
+      [
+        "ae9e54dbc7a4f81480114698ac02e4375ec5d215d147794422a15e90f1a2c2ef",
+        3,
+        1108
+      ],
+      [
+        "00d8e2fb610e9acaa474c3611ede414c90edb5340cb0b32366df78e98d182eca",
+        3,
+        857
+      ],
+      [
+        "124.111.34.206",
+        3,
+        666
+      ]
+    ],
+    "result_rows": 20
+  },
+  "campaign_remote_set": {
+    "median_ms": 301.8,
+    "rows_shipped_per_foreign_scan": {
+      "v_incident_ioc": 30092,
+      "v_site_ioc_set": 13651
+    },
+    "remote_sql": [
+      "SELECT ioc_id FROM soc.v_incident_ioc ORDER BY ioc_id ASC NULLS LAST",
+      "SELECT ioc_id FROM soc.v_incident_ioc",
+      "SELECT ioc_id FROM soc.v_site_ioc_set",
+      "SELECT ioc_id FROM soc.v_site_ioc_set"
+    ],
+    "result_preview": [
+      [
+        "03f932419bc213255bc901128911b931197354311b121231e3e66008fea7b801",
+        3,
+        2883
+      ],
+      [
+        "d0825ebe92373da0ce930628fbdb8a72171d21074e62ebd6450d4194f8d0c738",
+        3,
+        1609
+      ],
+      [
+        "ae9e54dbc7a4f81480114698ac02e4375ec5d215d147794422a15e90f1a2c2ef",
+        3,
+        1108
+      ],
+      [
+        "00d8e2fb610e9acaa474c3611ede414c90edb5340cb0b32366df78e98d182eca",
+        3,
+        857
+      ],
+      [
+        "124.111.34.206",
+        3,
+        666
+      ]
+    ],
+    "result_rows": 20
+  },
+  "kpi_results_equal": true,
+  "campaign_overlap_naive_vs_semijoin": 20,
+  "campaign_overlap_naive_vs_remote_set": 20,
+  "residency_probe": "blocked: permission denied for table alert_dedup"
+}

@@ -1,0 +1,70 @@
+{
+  "phases": [
+    {
+      "phase": "baseline",
+      "target_rate": 10,
+      "seconds": 30,
+      "scheduled": 300,
+      "send_loop_s": 29.9,
+      "completed": 300,
+      "duplicates_detected": 15,
+      "achieved_rate_per_s": 10.0,
+      "service_p50_ms": 2.97,
+      "service_p95_ms": 38.91,
+      "service_p99_ms": 48.44,
+      "end_to_end_p95_ms": 340.28,
+      "end_to_end_p99_ms": 1517.98,
+      "max_ms": 1712.87,
+      "meets_200ms_p95": false
+    },
+    {
+      "phase": "outbreak",
+      "target_rate": 150,
+      "seconds": 180,
+      "scheduled": 27000,
+      "send_loop_s": 180.0,
+      "completed": 27000,
+      "duplicates_detected": 1349,
+      "achieved_rate_per_s": 150.0,
+      "service_p50_ms": 1.74,
+      "service_p95_ms": 4.59,
+      "service_p99_ms": 7.23,
+      "end_to_end_p95_ms": 6.02,
+      "end_to_end_p99_ms": 9.62,
+      "max_ms": 60.1,
+      "meets_200ms_p95": true
+    },
+    {
+      "phase": "stress",
+      "target_rate": 300,
+      "seconds": 60,
+      "scheduled": 18000,
+      "send_loop_s": 60.0,
+      "completed": 18000,
+      "duplicates_detected": 885,
+      "achieved_rate_per_s": 300.0,
+      "service_p50_ms": 1.43,
+      "service_p95_ms": 3.45,
+      "service_p99_ms": 7.66,
+      "end_to_end_p95_ms": 4.94,
+      "end_to_end_p99_ms": 10.76,
+      "max_ms": 75.67,
+      "meets_200ms_p95": true
+    }
+  ],
+  "errors": {},
+  "incidents_opened": 410,
+  "claims": {
+    "won": 410,
+    "lost": 1727
+  },
+  "incidents_claimed_twice": 0,
+  "containment_requests": {
+    "created": 389,
+    "deduplicated": 14972
+  },
+  "assets_with_duplicate_live_actions": 0,
+  "lock_waiters_max": 1,
+  "lock_waiters_avg": 0.0,
+  "workers": 32
+}

@@ -1,0 +1,67 @@
+{
+  "W1_dubai_partition": {
+    "dubai_reachable": false,
+    "lahore_local_ingest": {
+      "attempted": 200,
+      "succeeded": 200,
+      "p95_ms": 5.47
+    },
+    "karachi_local_ingest": {
+      "attempted": 200,
+      "succeeded": 200,
+      "p95_ms": 2.63
+    },
+    "cross_site_action_status": "pending_coordination",
+    "global_report_during_partition": "unavailable: could not connect to server \"dxb\"",
+    "lahore_local_report_rows": 19807,
+    "partition_seconds": 8.8,
+    "global_report_after_heal_rows": 40708
+  },
+  "W2_lahore_publisher_down": {
+    "karachi_ingest_while_lahore_down": {
+      "attempted": 300,
+      "succeeded": 300,
+      "p95_ms": 2.61
+    },
+    "dubai_ingest_while_lahore_down": {
+      "attempted": 300,
+      "succeeded": 300,
+      "p95_ms": 3.07
+    },
+    "karachi_ioc_copy_rows_still_usable": 45107,
+    "outage_seconds": 4.4,
+    "seconds_until_subscriber_caught_up_after_restart": {
+      "KHI": 4.12,
+      "DXB": 4.33
+    }
+  },
+  "W3_neo4j_down": {
+    "approvals_committed_while_neo4j_down": 50,
+    "pending_outbox_events": 50,
+    "relay_while_down": "failed as expected: ServiceUnavailable",
+    "pending_after_failed_relay": 50,
+    "drained_events": 50,
+    "recovery_seconds_incl_neo4j_start": 65.6,
+    "graph_incident_nodes_before_after": [
+      10043,
+      10083
+    ],
+    "graph_event_nodes_before_after": [
+      10043,
+      10093
+    ]
+  },
+  "W4_retention_archive_restore": {
+    "detach_seconds": 0.03,
+    "archive_seconds": 2.53,
+    "september_rows_in_hot_store_after_drop": 0,
+    "restore_and_attach_seconds": 8.8,
+    "rows_after_restore": 48157,
+    "partition": "alert_2026_09",
+    "rows": 48157,
+    "hot_storage_bytes_incl_indexes": 44777472,
+    "archive_bytes": 3203102,
+    "storage_reduction_x": 14.0,
+    "restored_row_count_matches": true
+  }
+}
