@@ -1,0 +1,4 @@
+site_id,site_code,name,region,timezone,data_residency_restricted
+1,LHR,Lahore Head SOC,"Punjab, PK",Asia/Karachi,False
+2,KHI,Karachi Southern SOC,"Sindh, PK",Asia/Karachi,False
+3,DXB,Dubai Gulf SOC,"Dubai, AE",Asia/Dubai,True
