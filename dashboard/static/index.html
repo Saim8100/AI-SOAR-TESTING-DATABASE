@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-SOAR SOC Console</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>AI-SOAR distributed SOC console</h1>
+  </div>
+  <div id="nodes"></div>
+</header>
+<div class="layout">
+  <nav id="nav">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="incidents">Incidents</button>
+    <button data-tab="ingest">Ingest alerts</button>
+    <button data-tab="distributed">Distribution</button>
+    <button data-tab="graph">Threat graph</button>
+    <button data-tab="audit">Audit log</button>
+    <button data-tab="reports">Experiment reports</button>
+    <button data-tab="control">Cluster and runs</button>
+  </nav>
+  <main>
+    <!-- OVERVIEW -->
+    <section class="tab active" id="tab-overview">
+      <h2>Overview</h2>
+      <p class="hint">Live state of the three site databases. The global KPIs come from Lahore through postgres_fdw, using aggregate-at-source views, so only one summary row per remote site crosses the network.</p>
+      <div class="grid g3" id="site-cards"></div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h4>Global incident KPIs (live, via FDW)</h4><div id="kpi-table"></div><canvas id="kpi-chart"></canvas></div>
+        <div class="card"><h4>Alerts ingested per hour</h4>
+          <div class="row"><select id="hourly-site"></select>
+            <select id="hourly-hours"><option value="48">last 48 h</option><option value="168">last 7 days</option><option value="720">last 30 days</option></select></div>
+          <canvas id="hourly-chart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- INCIDENTS -->
+    <section class="tab" id="tab-incidents">
+      <h2>Incidents</h2>
+      <p class="hint">Each site owns its own incidents (horizontal fragmentation). Click an incident to claim it, request or approve containment, verify the AI's claims against evidence hashes, and see its tamper-evident audit trail.</p>
+      <div class="row">
+        <label class="f">Site<select id="inc-site"></select></label>
+        <label class="f">Status<select id="inc-status"><option value="open">open (new + triaged)</option><option value="new">new (unowned)</option><option value="contained">contained</option><option value="closed">closed</option><option value="all">all</option></select></label>
+        <label class="f">Search<input type="text" id="inc-q" placeholder="title or incident id"></label>
+        <button class="b" id="inc-load" style="align-self:flex-end">Load</button>
+      </div>
+      <div class="scroll" id="inc-table"></div>
+    </section>
+
+    <!-- INGEST -->
+    <section class="tab" id="tab-ingest">
+      <h2>Ingest alerts</h2>
+      <p class="hint">Calls <code>ingest_alert()</code>. It deduplicates on sha256(source:source_ref), then correlates the alert into an open incident on the same asset and category within 1 hour, or opens a new incident if the alert is high or critical. Re-send the last alert to see the duplicate caught.</p>
+      <div class="card">
+        <div class="row">
+          <label class="f">Site<select id="ing-site"></select></label>
+          <label class="f">Asset (busiest first)<select id="ing-asset" style="min-width:280px"></select></label>
+          <label class="f">Category<select id="ing-cat"></select></label>
+          <label class="f">Severity<select id="ing-sev"></select></label>
+          <label class="f">Sensor<select id="ing-src"><option>wazuh</option><option>suricata</option><option>firewall</option></select></label>
+        </div>
+        <div class="row">
+          <button class="b" id="ing-send">Send alert</button>
+          <button class="b ghost" id="ing-dup">Re-send last (duplicate)</button>
+          <button class="b ghost" id="ing-burst">Burst of 50</button>
+          <span class="muted" id="ing-stats"></span>
+        </div>
+      </div>
+      <h3>Results</h3>
+      <div class="scroll" id="ing-log"></div>
+    </section>
+
+    <!-- DISTRIBUTED -->
+    <section class="tab" id="tab-distributed">
+      <h2>Distribution: replication, distributed joins, residency</h2>
+      <p class="hint">Lahore publishes only sanitized, shareable IOCs to Karachi and Dubai through logical replication. Remote sites expose only sanitized views, and raw Dubai data must never be readable from outside Dubai.</p>
+      <div class="grid g2">
+        <div class="card"><h4>Logical replication status</h4><div id="repl"></div>
+          <div class="row" style="margin-top:10px"><button class="b" id="repl-probe">Measure lag now</button><span id="repl-probe-out" class="muted"></span></div></div>
+        <div class="card"><h4>Data residency probe</h4>
+          <p class="hint">Tries to read a raw Dubai table from Lahore through FDW. It must be denied.</p>
+          <button class="b" id="res-probe">Run probe</button><div id="res-out" style="margin-top:10px"></div></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h4>Cross-site campaign: IOCs present at all three sites (distributed join)</h4>
+        <button class="b" id="camp-load">Run query</button> <span id="camp-ms" class="muted"></span>
+        <div id="camp-out" style="margin-top:10px"></div></div>
+    </section>
+
+    <!-- GRAPH -->
+    <section class="tab" id="tab-graph">
+      <h2>Threat graph (Neo4j)</h2>
+      <p class="hint">The graph holds approved, sanitized incident, asset and IOC relationships, fed by the transactional outbox. It is a read model, not the system of record. The relay is idempotent, so pressing it twice changes nothing.</p>
+      <div class="row"><button class="b" id="g-refresh">Refresh</button><button class="b ghost" id="g-relay">Relay pending outbox events</button><span id="g-relay-out" class="muted"></span></div>
+      <div class="grid g2">
+        <div class="card"><h4>Graph contents</h4><div id="g-summary"></div></div>
+        <div class="card"><h4>IOCs linking incidents at 2+ sites (click for blast radius)</h4><div id="g-cross" class="scroll" style="max-height:340px"></div></div>
+      </div>
+      <div class="card" style="margin-top:14px"><h4>Blast radius</h4><div id="g-blast" class="muted">Select an IOC above.</div></div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="tab" id="tab-audit">
+      <h2>Audit log</h2>
+      <p class="hint">The audit log is append-only: UPDATE and DELETE are blocked by a trigger. It is also hash-chained, since each row stores sha256(previous hash + row). Verification recomputes the whole chain and reports the first broken row.</p>
+      <div class="row">
+        <label class="f">Site<select id="aud-site"></select></label>
+        <button class="b" id="aud-verify" style="align-self:flex-end">Verify hash chain</button>
+        <label class="f">Actor<input type="text" id="aud-actor" placeholder="e.g. analyst:5"></label>
+        <label class="f">Action<input type="text" id="aud-action" placeholder="e.g. claim"></label>
+        <button class="b ghost" id="aud-search" style="align-self:flex-end">Search</button>
+      </div>
+      <div id="aud-verify-out"></div>
+      <div class="scroll" id="aud-table"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="tab" id="tab-reports">
+      <h2>Experiment reports</h2>
+      <p class="hint">Measured results from <code>results/*.json</code> (E01 to E11). Each card shows the headline and then the full data. Re-run any experiment from <b>Cluster and runs</b>.</p>
+      <div class="grid g3 charts" id="rep-charts"></div>
+      <div id="rep-list" style="margin-top:14px"></div>
+    </section>
+
+    <!-- CONTROL -->
+    <section class="tab" id="tab-control">
+      <h2>Cluster and runs</h2>
+      <p class="hint">Stop a node to try a what-if live. For example, stop DXB and then request a containment that needs Dubai: it stays <code>pending_coordination</code>. Experiments run one at a time in the background. The output below refreshes automatically.</p>
+      <div class="card"><h4>Nodes</h4><div id="ctl-nodes" class="grid g4"></div></div>
+      <div class="card" style="margin-top:14px"><h4>Run an experiment</h4><div id="ctl-exps" class="row"></div>
+        <p class="hint">E07 and E09 stop and restart nodes, and E01 must run on a freshly built database to show its before and after comparison.</p></div>
+      <h3>Jobs</h3><div id="ctl-jobs"></div>
+    </section>
+  </main>
+</div>
+
+<div class="drawer" id="drawer"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
