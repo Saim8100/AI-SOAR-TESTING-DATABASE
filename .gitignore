@@ -1,0 +1,5 @@
+# portable binaries, database files, backups, secrets (local passwords)
+.tools/
+.venv/
+__pycache__/
+*.log
