@@ -1,0 +1,36 @@
+# Docker equivalent of the local cluster (3 logical PostgreSQL nodes + Neo4j).
+# NOT executed on the development machine (no Docker / admin rights there); the measured
+# results come from the portable binaries started by src/cluster.py with identical settings.
+# To use: docker compose -f setup/docker-compose.yml up -d, then point src/common.py ports
+# at 5441/5442/5443 and 7697 (already the defaults), and run python -m src.build.
+x-pg: &pg
+  image: postgres:16.6
+  environment:
+    POSTGRES_PASSWORD: ${PG_PASSWORD:?set PG_PASSWORD}
+    POSTGRES_DB: soc
+  command: >
+    postgres -c wal_level=logical -c max_wal_senders=10 -c max_replication_slots=10
+             -c max_prepared_transactions=50 -c shared_buffers=256MB -c work_mem=16MB
+             -c shared_preload_libraries=pg_stat_statements -c deadlock_timeout=200ms
+             -c log_lock_waits=on -c track_io_timing=on
+
+services:
+  pg-lahore:
+    <<: *pg
+    container_name: soc-lhr
+    ports: ["127.0.0.1:5441:5432"]
+  pg-karachi:
+    <<: *pg
+    container_name: soc-khi
+    ports: ["127.0.0.1:5442:5432"]
+  pg-dubai:
+    <<: *pg
+    container_name: soc-dxb
+    ports: ["127.0.0.1:5443:5432"]
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD}
+    ports: ["127.0.0.1:7697:7687", "127.0.0.1:7484:7474"]
+# Note: inside Docker the nodes reach each other by service name (pg-lahore:5432), so the
+# subscription/FDW host+port in src/build.py would change from 127.0.0.1:544x accordingly.
